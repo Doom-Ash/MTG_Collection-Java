@@ -1,0 +1,85 @@
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.List;
+
+public final class CardCollection {
+    private String name;
+    private final List<Card> cards;
+    private final List<CardField> visibleFields;
+
+    public CardCollection(String name) {
+        this.cards = new ArrayList<>();
+        this.visibleFields = new ArrayList<>(List.of(CardField.values()));
+        setName(name);
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Collection needs a name");
+        }
+        this.name = name.trim();
+    }
+
+    public boolean addCard(Card card) {
+        if (card == null || cards.contains(card)) {
+            return false;
+        }
+        return cards.add(card);
+    }
+
+    public boolean removeCard(Card card) {
+        return cards.remove(card);
+    }
+
+    public boolean contains(Card card) {
+        return cards.contains(card);
+    }
+
+    public int size() {
+        return cards.size();
+    }
+
+    public boolean isEmpty() {
+        return cards.isEmpty();
+    }
+
+    public List<Card> getCards() {
+        return Collections.unmodifiableList(cards);
+    }
+
+    public List<CardField> getVisibleFields() {
+        return Collections.unmodifiableList(visibleFields);
+    }
+
+    public void setVisibleFields(List<CardField> fields) {
+        if (fields == null || fields.isEmpty()) {
+            throw new IllegalArgumentException("Your Collection needs at least one header.");
+        }
+        visibleFields.clear();
+        visibleFields.addAll(new LinkedHashSet<>(fields));
+    }
+
+    public List<Card> search(CardField field, String text) {
+        if (field == null) {
+            throw new IllegalArgumentException("Choose a header to search by.");
+        }
+        List<Card> matches = new ArrayList<>();
+        String needle = (text == null) ?"" : text.trim().toLowerCase();
+        for (Card card : cards) {
+            if (field.valueFor(card).toLowerCase().contains(needle)) {
+                matches.add(card);
+            }
+        }
+        return matches;
+    }
+
+    @Override
+    public String toString() {
+        return name + " (" + cards.size() + " cards)";
+    }
+}
