@@ -24,3 +24,5 @@ My goal for this project is to create a Java application that allows a user to s
 Additions to add
 ability to add multiple cards at a time, add multiple cards button, you get prompted until you enter a blank card the blank is not added but all other cards are
 multiple select for adding cards to subcollections
+when entering in collector number should set it to 4 digits 0 extending the front ie 155 is 0155 when entered
+when entering set id the characters are capitolised when saved
