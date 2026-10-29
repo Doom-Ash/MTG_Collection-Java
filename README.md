@@ -22,3 +22,10 @@ My goal for this project is to create a Java application that allows a user to s
 
 
 Additions to add
+Drop down box for card type rather than user entered
+capitalisation of setID so user doesn't have to
+compare card name, setID and numbers for dupes if so increment existing card rather than create new object
+update table as user adds multiple cards so they can see what's being added in real time
+add the mana symbols to the Colour identify check boxes
+in the main collection display mana symbols rather than WUBRG
+add a foil option which will display a star in front of card name
