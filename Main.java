@@ -1,18 +1,37 @@
-import javax.swing.*;
-import java.util.EnumSet;
+package MagicCollection;
+
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class Main {
+
     public static void main(String[] args) {
+        // Swing windows should be created on the Event Dispatch Thread.
         SwingUtilities.invokeLater(() -> {
-            CardCollection mainCollection = new CardCollection("Main Collection");
-
-            // Sample cards for testing. Delete these once saving/loading exists.
-            mainCollection.addCard(new Card("Llanowar Elves",
-                    EnumSet.of(Card.Colour.GREEN), 4, "Creature", "M19"));
-            mainCollection.addCard(new Card("Glarb, Calamity's Augur",
-                    EnumSet.of(Card.Colour.BLUE), 1, "Legendary Creature", "BLB"));
-
-            new MainFrame(mainCollection).setVisible(true);
+            AppSettings settings = new AppSettings();
+            CollectionStorage storage = new CollectionStorage(chooseStartingFile(settings));
+            new MainFrame(loadLibrary(storage), storage, settings).setVisible(true);
         });
+    }
+
+    /** The library used last time if it still exists, otherwise the default location. */
+    private static Path chooseStartingFile(AppSettings settings) {
+        Path last = settings.getLastLibraryFile();
+        return (last != null && Files.exists(last)) ? last : CollectionStorage.defaultFile();
+    }
+
+    /** Loads the saved library, or starts empty (after telling the user) if it can't be read. */
+    private static CollectionStore loadLibrary(CollectionStorage storage) {
+        try {
+            return storage.load();
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(null,
+                    ex.getMessage() + "\nStarting with an empty library.",
+                    "Could not load library", JOptionPane.WARNING_MESSAGE);
+            return new CollectionStore();
+        }
     }
 }

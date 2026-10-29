@@ -1,8 +1,20 @@
+package MagicCollection;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 
+/*
+ * CardCollection class
+ */
+
+/**
+ * A named group of cards plus the columns (headers) it displays. The same
+ * class serves for the main collection and for any subcollection (a deck,
+ * "green cards", and so on). Collections hold references to Card objects, not
+ * copies, so editing a card in one place is visible everywhere it appears.
+ */
 public final class CardCollection {
     private String name;
     private final List<Card> cards;
@@ -20,7 +32,7 @@ public final class CardCollection {
 
     public void setName(String name) {
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Collection needs a name");
+            throw new IllegalArgumentException("Collection needs a name.");
         }
         this.name = name.trim();
     }
@@ -40,14 +52,6 @@ public final class CardCollection {
         return cards.contains(card);
     }
 
-    public int size() {
-        return cards.size();
-    }
-
-    public boolean isEmpty() {
-        return cards.isEmpty();
-    }
-
     public List<Card> getCards() {
         return Collections.unmodifiableList(cards);
     }
@@ -58,7 +62,7 @@ public final class CardCollection {
 
     public void setVisibleFields(List<CardField> fields) {
         if (fields == null || fields.isEmpty()) {
-            throw new IllegalArgumentException("Your Collection needs at least one header.");
+            throw new IllegalArgumentException("Your collection needs at least one header.");
         }
         visibleFields.clear();
         visibleFields.addAll(new LinkedHashSet<>(fields));
@@ -69,7 +73,7 @@ public final class CardCollection {
             throw new IllegalArgumentException("Choose a header to search by.");
         }
         List<Card> matches = new ArrayList<>();
-        String needle = (text == null) ?"" : text.trim().toLowerCase();
+        String needle = (text == null) ? "" : text.trim().toLowerCase();
         for (Card card : cards) {
             if (field.valueFor(card).toLowerCase().contains(needle)) {
                 matches.add(card);

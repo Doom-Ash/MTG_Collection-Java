@@ -1,15 +1,25 @@
-import java.util.*;
+package MagicCollection;
 
-public class Card {
-    // fields
+import java.util.Collections;
+import java.util.EnumSet;
+import java.util.Set;
+import java.util.UUID;
+
+/*
+ * Card class
+ */
+public final class Card {
+        // fields
     private final String id;
     private String name;
     private final Set<Colour> colourIdentity;
     private int quantity;
-    private String type;
-    private String setID;
+    private String type;                                                                                                // card type, e.g. "Creature", "Instant", "Land"
+    private String subType;                                                                                             // optional, e.g. "Elf Druid"; empty if not set
+    private String setId;
+    private String collectorNumber;                                                                                     // e.g. "123" or "45a"; empty if not set
 
-    // enum for five colour identities in magic
+        // enum for the colours in magic (five colours plus colourless)
     public enum Colour {
         WHITE("W"),
         BLUE("U"),
@@ -19,6 +29,7 @@ public class Card {
         COLOURLESS("C");
 
         private final String symbol;
+
         Colour(String symbol) {
             this.symbol = symbol;
         }
@@ -28,16 +39,29 @@ public class Card {
         }
     }
 
-    // Constructors
-    public Card(String name, Set<Colour> colourIdentity, int quantity,
-                String type, String setID) {
-        this.id = UUID.randomUUID().toString();
+        // Constructors
+        // Used when loading a saved card, so it keeps its saved id.
+    public Card(String id, String name, Set<Colour> colourIdentity, int quantity,
+                String type, String subType, String setId, String collectorNumber) {
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("Card id cannot be empty.");
+        }
+        this.id = id;
         this.colourIdentity = EnumSet.noneOf(Colour.class);
         setName(name);
         setColourIdentity(colourIdentity);
         setQuantity(quantity);
         setType(type);
-        setSetID(setID);
+        setSubType(subType);
+        setSetId(setId);
+        setCollectorNumber(collectorNumber);
+    }
+
+        // Used when creating a new card: generates a fresh id.
+    public Card(String name, Set<Colour> colourIdentity, int quantity,
+                String type, String subType, String setId, String collectorNumber) {
+        this(UUID.randomUUID().toString(), name, colourIdentity, quantity,
+                type, subType, setId, collectorNumber);
     }
 
     // getters
@@ -45,7 +69,9 @@ public class Card {
     public String getName() { return name; }
     public int getQuantity() { return quantity; }
     public String getType() { return type; }
-    public String getSetID() { return setID; }
+    public String getSubType() { return subType; }
+    public String getSetId() { return setId; }
+    public String getCollectorNumber() { return collectorNumber; }
 
     public Set<Colour> getColourIdentity() {
         return Collections.unmodifiableSet(colourIdentity);
@@ -70,24 +96,38 @@ public class Card {
 
     public void setQuantity(int quantity) {
         if (quantity < 0) {
-            throw new IllegalArgumentException("Quantity cannot be below zero");
+            throw new IllegalArgumentException("Quantity cannot be below zero.");
         }
         this.quantity = quantity;
     }
 
     public void setType(String type) {
-        this.type = (type == null) ?"" : type.trim();
+        this.type = cleanText(type);
     }
 
-    public void setSetID(String setID) {
-        this.setID = (setID == null) ?"" : setID.trim();
+    public void setSubType(String subType) {
+        this.subType = cleanText(subType);
     }
 
+    public void setSetId(String setId) {
+        this.setId = cleanText(setId);
+    }
+
+    public void setCollectorNumber(String collectorNumber) {
+        this.collectorNumber = cleanText(collectorNumber);
+    }
+
+    /** For the optional text fields: null becomes empty, and surrounding spaces are removed. */
+    private static String cleanText(String text) {
+        return (text == null) ? "" : text.trim();
+    }
+
+    // display helper
     public String colourIdentityAsString() {
         StringBuilder sb = new StringBuilder();
-        for (Colour c: colourIdentity) {
+        for (Colour colour : colourIdentity) {
             if (sb.length() > 0) sb.append("/");
-            sb.append(c.getSymbol());
+            sb.append(colour.getSymbol());
         }
         return sb.toString();
     }
@@ -102,7 +142,7 @@ public class Card {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        return id.hashCode();
     }
 
     @Override
