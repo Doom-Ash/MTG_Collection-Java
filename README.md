@@ -1,15 +1,22 @@
-# Magic_Collection_in_Java
-Expanding on the magic collection that was made in Python but this time making it in java and having a working GUI that a user can use
+# Magic The Gathering Collection
+## Goal for this project:
+My goal for this project is to create a Java application that allows a user to store magic the gathering cards into a series of collections. 
+<br>
 
-Main Idea:
-An application that shows a user the magic the gathering cards they have in their collection. This entails having a way for the user to add, remove and edit information pertaining to a card or cards they are wanting to add, remove or edit within the collection.
-Having a main collection that shows all cards that have been added, this is updated every time a new card is added, removed or edited, also allowing the user be able to create subcollections i.e. adds cards to a deck, green cards or any other factor the user wishes to add cards to each subcollection.
-The cards themselves should have at least this information available when viewing any collection: Card Name, colour Identity and Quantity, with extra information like card type, set ID, any other relevant information about the card as well as an image of the card upon hovering or clicking on the card in the collection. For the subcollections having user editable headers with each card showing the relevant information the header is calling for available would be helpful
+## Insiration:
+1) Most of my inspiration came from a mix of doing a previous project with a similar idea in python, this was purely text based so had its limitations as it would basically become a massive wall of text.  
+2) The second came from [Arkidekt.com](https://archidekt.com) it's a web-based deck building site that allows users to create decks and add cards to their collection; it is an amazing site that millions of players use including myself. the idea of being able to save a collection and put together "subcollections" decks sparked my interest in my undertaking of this project.  
+3) The third is my own enjoyment of putting together a collection of items and tracking what I do and not have so this idea builds into what I love doing, collecting and sorting so it works perfectly
+<br>
 
+## Main Idea: (need to finalise the idea i.e. each part of the idea) 
+- user interface to display their collection
+- the ability to add, edit and remove cards
+- create subcollections that the user can edit
+- save the main and sub collections
+- the ability to export a collection
 
-Issues to work through:
-At the moment this is just starting so no code has been written.
+<br>
+## Improvements
+- will add to this list after the main idea is finalised
 
-
-How to use application:
-No instructions as of yet.
