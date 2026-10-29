@@ -20,3 +20,7 @@ My goal for this project is to create a Java application that allows a user to s
 ## Improvements
 - will add to this list after the main idea is finalised
 
+
+Additions to add
+ability to add multiple cards at a time, add multiple cards button, you get prompted until you enter a blank card the blank is not added but all other cards are
+multiple select for adding cards to subcollections
