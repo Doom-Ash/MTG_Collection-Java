@@ -1,5 +1,6 @@
 package MagicCollection;
 
+// Imports needed for this class
 import javax.swing.DefaultListModel;
 import javax.swing.JLabel;
 import javax.swing.JList;
@@ -12,20 +13,22 @@ import javax.swing.event.DocumentListener;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.GridLayout;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-/**
- * A dialog for choosing cards from the main collection to add to a
+/*
+ * A dialogue for choosing cards from the main collection to add to a
  * subcollection. The user can search by name, which matters when the main
  * collection is huge. Cards already in the target collection are not listed,
  * and the selection is remembered while the search text changes.
  */
+
 public final class CardPicker {
 
-    /** Only this many matches are listed at once, to keep the dialog quick. */
+    // Only this many matches are listed at once, to keep the dialogue quick.
     private static final int MAX_SHOWN = 500;
 
     private final CardCollection source;
@@ -49,20 +52,30 @@ public final class CardPicker {
         searchRow.add(new JLabel("Search by name:"), BorderLayout.WEST);
         searchRow.add(searchField, BorderLayout.CENTER);
 
-        panel.add(searchRow, BorderLayout.NORTH);
+        JPanel top = new JPanel(new GridLayout(0, 1));
+        top.add(searchRow);
+        top.add(new JLabel("Ctrl-click or Shift-click to choose several cards."));
+
+        panel.add(top, BorderLayout.NORTH);
         panel.add(new JScrollPane(list), BorderLayout.CENTER);
         panel.add(statusLabel, BorderLayout.SOUTH);
         panel.setPreferredSize(new Dimension(480, 420));
 
         searchField.getDocument().addDocumentListener(new DocumentListener() {
             @Override
-            public void insertUpdate(DocumentEvent e) { rebuild(); }
+            public void insertUpdate(DocumentEvent e) {
+                rebuild();
+            }
 
             @Override
-            public void removeUpdate(DocumentEvent e) { rebuild(); }
+            public void removeUpdate(DocumentEvent e) {
+                rebuild();
+            }
 
             @Override
-            public void changedUpdate(DocumentEvent e) { rebuild(); }
+            public void changedUpdate(DocumentEvent e) {
+                rebuild();
+            }
         });
 
         // Keep a running record of what is ticked, even across searches.
@@ -82,10 +95,7 @@ public final class CardPicker {
         rebuild();
     }
 
-    /**
-     * Shows the dialog. Returns the cards the user chose, or an empty
-     * list if they cancelled or chose nothing.
-     */
+    // Shows the dialogue. Returns the cards the user chose, or an empty list if they cancelled or chose nothing.
     public static List<Card> pick(Component parent, CardCollection source, CardCollection target) {
         CardPicker picker = new CardPicker(source, target);
         int result = JOptionPane.showConfirmDialog(parent, picker.panel,
@@ -97,7 +107,7 @@ public final class CardPicker {
         return new ArrayList<>(picker.chosen);
     }
 
-    /** Refills the list to match the search text. */
+    // Refills the list to match the search text.
     private void rebuild() {
         List<Card> matches = new ArrayList<>();
         for (Card card : source.search(CardField.NAME, searchField.getText())) {

@@ -1,7 +1,7 @@
 package MagicCollection;
 
+// Imports needed for this class
 import com.google.gson.annotations.SerializedName;
-
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.HashMap;
@@ -9,20 +9,20 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/**
+/*
  * The shape of the JSON save file, and the conversion to and from a
  * CollectionStore. CollectionStorage only deals with files and JSON; this
  * class only deals with what a save file contains.
- *
  * Subcollections are saved as lists of card ids, so a card's details are
  * stored once, in the main collection's list.
  */
+
 final class SaveData {
     String collectionName;
     List<CardData> cards = new ArrayList<>();
     List<SubCollectionData> subCollections = new ArrayList<>();
 
-    /** Captures the whole library as plain data, ready to be written as JSON. */
+    // Captures the whole library as plain data, ready to be written as JSON.
     static SaveData from(CollectionStore store) {
         SaveData data = new SaveData();
         CardCollection main = store.getMain();

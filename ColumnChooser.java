@@ -1,5 +1,6 @@
 package MagicCollection;
 
+// Imports needed for this class
 import javax.swing.JCheckBox;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -10,14 +11,17 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-/** A dialog for choosing which headers (columns) a collection shows. */
+/*
+ * A dialogue for choosing which headers (columns) a collection shows.
+ */
+
 public final class ColumnChooser {
 
     private ColumnChooser() {
     }
 
     /**
-     * Shows the dialog. Returns the headers the user ticked, in table order,
+     * Shows the dialogue. Returns the headers the user ticked, in table order,
      * or an empty list if they cancelled.
      */
     public static List<CardField> choose(Component parent, CardCollection collection) {

@@ -1,5 +1,6 @@
 package MagicCollection;
 
+// Imports needed for this class
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -40,8 +41,10 @@ public class MainFrame extends JFrame {
     private final DefaultComboBoxModel<CardCollection> collectionModel = new DefaultComboBoxModel<>();
     private final JComboBox<CardCollection> collectionBox = new JComboBox<>(collectionModel);
     private final JTextField searchField = new JTextField(20);
+    private final JLabel countsLabel = new JLabel();
 
     private final JButton addButton = new JButton("Add Card");
+    private final JButton addMultipleButton = new JButton("Add Multiple Cards");
     private final JButton editButton = new JButton("Edit Card");
     private final JButton removeButton = new JButton("Remove Card");
     private final JButton newCollectionButton = new JButton("New Collection");
@@ -80,8 +83,8 @@ public class MainFrame extends JFrame {
     private void buildMenu() {
         JMenuItem openItem = new JMenuItem("Open Library...");
         JMenuItem saveAsItem = new JMenuItem("Save Library As...");
-        openItem.addActionListener(e -> openLibrary());
-        saveAsItem.addActionListener(e -> saveLibraryAs());
+        openItem.addActionListener(_ -> openLibrary());
+        saveAsItem.addActionListener(_ -> saveLibraryAs());
 
         JMenu fileMenu = new JMenu("File");
         fileMenu.add(openItem);
@@ -111,16 +114,24 @@ public class MainFrame extends JFrame {
 
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.LEFT));
         buttons.add(addButton);
+        buttons.add(addMultipleButton);
         buttons.add(editButton);
         buttons.add(removeButton);
 
+        JPanel countsRow = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        countsRow.add(countsLabel);
+
+        JPanel bottom = new JPanel(new GridLayout(0, 1));
+        bottom.add(buttons);
+        bottom.add(countsRow);
+
         add(top, BorderLayout.NORTH);
         add(new JScrollPane(table), BorderLayout.CENTER);
-        add(buttons, BorderLayout.SOUTH);
+        add(bottom, BorderLayout.SOUTH);
     }
 
     private void wireListeners() {
-        collectionBox.addActionListener(e -> {
+        collectionBox.addActionListener(_ -> {
             if (updatingBox) return;
             CardCollection selected = (CardCollection) collectionBox.getSelectedItem();
             if (selected != null && selected != currentCollection) {
@@ -139,13 +150,14 @@ public class MainFrame extends JFrame {
             public void changedUpdate(DocumentEvent e) { applySearch(); }
         });
 
-        addButton.addActionListener(e -> onAdd());
-        editButton.addActionListener(e -> editCard());
-        removeButton.addActionListener(e -> onRemove());
-        newCollectionButton.addActionListener(e -> newCollection());
-        renameButton.addActionListener(e -> renameCollection());
-        deleteButton.addActionListener(e -> deleteCollection());
-        columnsButton.addActionListener(e -> chooseColumns());
+        addButton.addActionListener(_ -> onAdd());
+        addMultipleButton.addActionListener(_ -> addMultipleCards());
+        editButton.addActionListener(_ -> editCard());
+        removeButton.addActionListener(_ -> onRemove());
+        newCollectionButton.addActionListener(_ -> newCollection());
+        renameButton.addActionListener(_ -> renameCollection());
+        deleteButton.addActionListener(_ -> deleteCollection());
+        columnsButton.addActionListener(_ -> chooseColumns());
     }
 
     // --- Switching collections ---------------------------------------------
@@ -167,6 +179,7 @@ public class MainFrame extends JFrame {
         searchField.setText("");
         tableModel.setCollection(collection);
         updateControls();
+        updateCounts();
     }
 
     /** Buttons change meaning depending on whether the main collection is shown. */
@@ -174,9 +187,16 @@ public class MainFrame extends JFrame {
         boolean isMain = store.isMain(currentCollection);
         addButton.setText(isMain ? "Add Card" : "Add From Main...");
         removeButton.setText(isMain ? "Remove Card" : "Remove From Collection");
+        addMultipleButton.setEnabled(isMain);   // subcollections already pick several cards at once
         renameButton.setEnabled(!isMain);
         deleteButton.setEnabled(!isMain);
         columnsButton.setEnabled(!isMain);
+    }
+
+    /** Shows how many different cards, and how many copies in total, the collection holds. */
+    private void updateCounts() {
+        countsLabel.setText(String.format("Unique cards in collection: %,d      Total cards in collection: %,d",
+                currentCollection.getCards().size(), currentCollection.getTotalQuantity()));
     }
 
     private void applySearch() {
@@ -205,10 +225,28 @@ public class MainFrame extends JFrame {
         }
     }
 
-    /** Main collection: create a brand-new card. */
+    /** Main collection: create one brand-new card. */
     private void addNewCard() {
-        CardForm form = new CardForm();
-        if (showCardForm("Add Card", form, () -> store.getMain().addCard(form.createCard()))) {
+        Card card = askForNewCard("Add Card");
+        if (card != null) {
+            store.getMain().addCard(card);
+            afterChange();
+        }
+    }
+
+    /**
+     * Main collection: keep asking for new cards until the form is left blank
+     * (or cancelled). The blank form adds nothing; every card before it is kept.
+     */
+    private void addMultipleCards() {
+        int added = 0;
+        Card card = askForNewCard("Add Card 1 (leave blank to finish)");
+        while (card != null) {
+            store.getMain().addCard(card);
+            added++;
+            card = askForNewCard("Add Card " + (added + 1) + " (leave blank to finish)");
+        }
+        if (added > 0) {
             afterChange();
         }
     }
@@ -229,8 +267,17 @@ public class MainFrame extends JFrame {
         if (card == null) return;
 
         CardForm form = new CardForm(card);
-        if (showCardForm("Edit Card", form, () -> form.applyTo(card))) {
-            afterChange();
+        while (true) {
+            int result = JOptionPane.showConfirmDialog(this, form, "Edit Card",
+                    JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+            if (result != JOptionPane.OK_OPTION) return;
+            try {
+                form.applyTo(card);
+                afterChange();
+                return;
+            } catch (IllegalArgumentException ex) {
+                showError(ex.getMessage());
+            }
         }
     }
 
@@ -337,17 +384,18 @@ public class MainFrame extends JFrame {
     // --- Helpers ---------------------------------------------------------------------
 
     /**
-     * Shows the card form until onAccept succeeds with what was entered.
-     * Returns false if the user cancels. Invalid input shows an error and reopens the form.
+     * Shows a blank card form until it holds a valid card, and returns that card.
+     * Returns null if the user cancels or leaves the form blank. Invalid input
+     * shows an error and reopens the form.
      */
-    private boolean showCardForm(String title, CardForm form, Runnable onAccept) {
+    private Card askForNewCard(String title) {
+        CardForm form = new CardForm();
         while (true) {
             int result = JOptionPane.showConfirmDialog(this, form, title,
                     JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-            if (result != JOptionPane.OK_OPTION) return false;
+            if (result != JOptionPane.OK_OPTION || form.isBlank()) return null;
             try {
-                onAccept.run();
-                return true;
+                return form.createCard();
             } catch (IllegalArgumentException ex) {
                 showError(ex.getMessage());
             }
@@ -391,6 +439,7 @@ public class MainFrame extends JFrame {
     /** Refreshes the table and drop-down after a change, then saves. */
     private void afterChange() {
         tableModel.refresh();
+        updateCounts();
         collectionBox.repaint();
         saveChanges();
     }

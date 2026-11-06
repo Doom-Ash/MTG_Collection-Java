@@ -1,14 +1,16 @@
 package MagicCollection;
 
+// Imports needed for this class
 import javax.swing.table.AbstractTableModel;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
+/*
  * Feeds a CardCollection into a JTable. The columns come from the
  * collection's visible fields, and an optional name filter narrows the rows.
  * The collection shown can be switched with setCollection.
  */
+
 public class CardTableModel extends AbstractTableModel {
 
     private CardCollection collection;
@@ -41,30 +43,30 @@ public class CardTableModel extends AbstractTableModel {
         return collection.getVisibleFields().get(column).valueFor(card);
     }
 
-    /** The card shown on the given row (a model row, not a view row). */
+    // The card shown on the given row (a model row, not a view row).
     public Card getCardAt(int row) {
         return rows.get(row);
     }
 
-    /** Switches the table to a different collection. */
+    // Switches the table to a different collection.
     public void setCollection(CardCollection collection) {
         this.collection = collection;
         refreshColumns();
     }
 
-    /** Only rows whose card name contains this text are shown. Blank shows everything. */
+    // Only rows whose card name contains this text are shown. Blank shows everything.
     public void setFilter(String text) {
         this.filter = (text == null) ? "" : text;
         refresh();
     }
 
-    /** Call after cards are added, removed or edited. */
+    // Call after cards are added, removed or edited.
     public void refresh() {
         reloadRows();
         fireTableDataChanged();
     }
 
-    /** Call after the collection's headers change. */
+    // Call after the collection's headers change.
     public void refreshColumns() {
         reloadRows();
         fireTableStructureChanged();

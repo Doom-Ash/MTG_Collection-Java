@@ -1,5 +1,6 @@
 package MagicCollection;
 
+// Imports needed for this class
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.filechooser.FileNameExtensionFilter;
@@ -8,7 +9,10 @@ import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** The file dialogs for opening a library file and for saving it somewhere else. */
+/*
+ * The file dialogues for opening a library file and for saving it somewhere else.
+ */
+
 public final class LibraryFileChooser {
 
     private LibraryFileChooser() {

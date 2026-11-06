@@ -1,5 +1,6 @@
 package MagicCollection;
 
+// Imports needed for this class
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
@@ -7,14 +8,12 @@ import java.util.List;
 
 /*
  * CardCollection class
- */
-
-/**
  * A named group of cards plus the columns (headers) it displays. The same
  * class serves for the main collection and for any subcollection (a deck,
  * "green cards", and so on). Collections hold references to Card objects, not
  * copies, so editing a card in one place is visible everywhere it appears.
  */
+
 public final class CardCollection {
     private String name;
     private final List<Card> cards;
@@ -44,16 +43,21 @@ public final class CardCollection {
         return cards.add(card);
     }
 
-    public boolean removeCard(Card card) {
-        return cards.remove(card);
+    public void removeCard(Card card) {
+        cards.remove(card);
     }
 
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     public boolean contains(Card card) {
         return cards.contains(card);
     }
 
     public List<Card> getCards() {
         return Collections.unmodifiableList(cards);
+    }
+
+    public long getTotalQuantity() {
+        return cards.stream().mapToLong(Card::getQuantity).sum();
     }
 
     public List<CardField> getVisibleFields() {

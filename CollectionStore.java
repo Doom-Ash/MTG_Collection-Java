@@ -1,22 +1,22 @@
 package MagicCollection;
 
+// Imports needed for this class
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
+/*
  * The whole library: one main collection holding every card, plus any
  * number of named subcollections that refer to cards in the main one.
- *
  * All the rules between collections live here:
  *  - collection names can't be blank or repeat (ignoring case)
  *  - a subcollection can only contain cards that are in the main collection
  *  - removing a card from the library removes it from every subcollection
  */
+
 public final class CollectionStore {
 
     public static final String DEFAULT_MAIN_NAME = "Main Collection";
-
     private final CardCollection main;
     private final List<CardCollection> subCollections = new ArrayList<>();
 
@@ -27,7 +27,7 @@ public final class CollectionStore {
         this.main = main;
     }
 
-    /** A new, empty library. */
+    // A new, empty library.
     public CollectionStore() {
         this(new CardCollection(DEFAULT_MAIN_NAME));
     }
@@ -42,12 +42,12 @@ public final class CollectionStore {
         return collection == main;
     }
 
-    /** Read-only view of the subcollections, in the order they were created. */
+    // Read-only view of the subcollections, in the order they were created.
     public List<CardCollection> getSubCollections() {
         return Collections.unmodifiableList(subCollections);
     }
 
-    /** The main collection first, then every subcollection. */
+    // The main collection first, then every subcollection.
     public List<CardCollection> getAllCollections() {
         List<CardCollection> all = new ArrayList<>();
         all.add(main);
@@ -78,20 +78,24 @@ public final class CollectionStore {
 
     // --- Cards ----------------------------------------------------------
 
-    /** Adds a main-collection card to a subcollection. Returns false if it was already there. */
-    public boolean addCardToSubCollection(CardCollection sub, Card card) {
+    /**
+     * Adds a main-collection card to a subcollection. Returns false if it was already there.
+     */
+    public void addCardToSubCollection(CardCollection sub, Card card) {
         requireSubCollection(sub);
         if (card == null || !main.contains(card)) {
             throw new IllegalArgumentException(
                     "Only cards from the main collection can be added to a collection.");
         }
-        return sub.addCard(card);
+        sub.addCard(card);
     }
 
-    /** Takes a card out of one subcollection; it stays in the main collection. */
-    public boolean removeCardFromSubCollection(CardCollection sub, Card card) {
+    /**
+     * Takes a card out of one subcollection; it stays in the main collection.
+     */
+    public void removeCardFromSubCollection(CardCollection sub, Card card) {
         requireSubCollection(sub);
-        return sub.removeCard(card);
+        sub.removeCard(card);
     }
 
     /** Removes a card from the whole library: every subcollection, then the main collection. */
