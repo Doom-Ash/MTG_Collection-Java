@@ -216,8 +216,83 @@ Any violations should be clearly displayed to the user together with recommendat
 
 # Data Storage
 
+The project currently uses JSON files for data storage.
+
+JSON provides a simple and readable format that is well suited for smaller projects and prototypes.
+
+### Benefits
+
+- Easy to read
+- Easy to debug
+- Easy to implement
+
+### Drawbacks
+
+As the collection grows, JSON becomes less efficient because the entire collection may need to be loaded into memory.
+
+A future version of the project may migrate to a database solution such as:
+
+- SQLite
+- MySQL
+- PostgreSQL
+
+---
+
 # User Interface Design
 
-# Known Limitations
+## Main Navigation Menu
+
+The application will feature a collapsible navigation system that allows users to quickly access different parts of their collection.
+
+### File Management
+
+Options include:
+
+- Save collection
+- Save As
+- Select save location
+- Rename collection file
+- Load collection
+
+### Collections Panel
+
+The collections section should present three primary categories:
+
+- Main Collection
+- Subcollections
+- Decks
+
+Example:
+
+```text
+Collections
+
+Main Collection
+├── Subcollections ▼
+│   ├── All Blue Cards  [Edit]
+│   ├── Urza Cards      [Edit]
+│   └── Trade Binder    [Edit]
+└── Decks ▼
+    ├── Urza Commander  [Edit]
+    └── Sliver Swarm    [Edit]
+```
+
+# Known limitations
+
+## Storage Scalability
+
+The largest current limitation is the use of JSON files for data storage.
+
+While suitable for small collections, JSON storage may become inefficient when dealing with extremely large collections containing tens of thousands of cards.
+
+Future versions should consider migrating to a relational database.
 
 # Future Improvements
+
+The following improvements are planned for future iterations
+- Collection value tracking
+- Card image support
+- Import/export Functionality
+- Database integration
+
+more improvement will be added as the project design becomes finalised
