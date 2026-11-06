@@ -1,31 +1,215 @@
-# Magic The Gathering Collection
-## Goal for this project:
-My goal for this project is to create a Java application that allows a user to store their magic the gathering cards into a collection. From which they can create and manage a series of subcollections as well as built and partially built decks, with this in mind there are some limitations to this project that I am aware of.
-The first limitation is that of storage, I have chosen to store all of the cards in a JSON file, while this is fine for small-scale implementations this is a very limiting factor when trying to scale upwards so when scaling this project this is the main hurdle to overcome.
+# Magic: The Gathering Collection Manager
 
-With this project the main idea is for a user to have a main collection representing their physical collection of cards in total. The user is then able to add cards to subcollections and decks. 
-- A subcollection is a set of cards that have something the user thinks makes the cards in the subcollection unique i.e. the subcollection could be all the mono-blue cards they own or all cards that reference Urza.
-- A deck is limited to the format the deck is built for. Let's look at a commander deck, commander decks allow 1 commander and 99 other cards, and a set of reserve cards. The user would be given a choice of all cards that are in their collection that can be a commander, then they may add cards to the deck as long as they are within the commander's colour identity, they can then add a set of reserve cards if they wish and a selection of tokens that are used in the deck.
-- The user should be able to get statistics on their collection for example total number of cards, number of each type of card, mana cost averages etc etc.
-<br>
+## Table of Contents
 
-## Insiration:
-1) Most of my inspiration came from a mix of doing a previous project with a similar idea in python, this was purely text based so had its limitations as it would basically become a massive wall of text.  
-2) The second came from [Arkidekt.com](https://archidekt.com) it's a web-based deck building site that allows users to create decks and add cards to their collection; it is an amazing site that millions of players use including myself. the idea of being able to save a collection and put together "subcollections" decks sparked my interest in my undertaking of this project.  
-3) The third is my own enjoyment of putting together a collection of items and tracking what I do and not have so this idea builds into what I love doing
-<br>
+1. Project Goal
+2. Inspiration
+3. Project Overview
+4. Collection System
+   - Main Collection
+   - Subcollections
+   - Decks
+   - Statistics
+5. Data Storage
+6. User Interface Design
+7. Known Limitations
+8. Future Improvements
 
-## Proper breakdown of the main idea 
-- Need to extend idea
+---
+
+# Project Goal
+
+The goal of this project is to create a Java application that allows users to store and manage their Magic: The Gathering card collections.
+
+The application will provide users with a central collection containing all cards they own, while also allowing them to organise those cards into smaller collections and playable decks. The system is designed to help users track ownership, organise cards based on custom criteria, and construct decks using only the cards available in their collection.
+
+---
+
+# Project Overview
+
+The application revolves around a central card collection representing the user's entire physical Magic: The Gathering collection.
+
+From this collection, users can create and manage:
+
+- Subcollections
+- Decks
+- Collection statistics and reports
+
+This allows users to organise cards without losing track of which cards belong to their primary collection.
+
+---
+
+# Inspiration
+
+### Previous Python Project
+My initial inspiration for this project came from a previous collection-management project I developed in Python. While functional, the application was entirely text-based, making it difficult to navigate large collections and resulting in overwhelming amounts of text being displayed to the user.
 
 
-<br>
-## Improvements
-- will add to this list after the main idea is finalised
+### Archidekt
+Another source of inspiration was [Archidekt](https://archidekt.com), a web-based deck-building platform widely used by the Magic: The Gathering community.
+
+Archidekt allows users to create decks, manage collections, and organise cards in a clear and intuitive interface. Many of the collection management concepts used in this project were inspired by features available on that platform.
 
 
+### Personal Interest
+I enjoy collecting and cataloguing magic the gathering cards and keeping track of what I own within my own collection. Creating a collection management system combines my interests in software development, data organisation, and magic the gathering.
 
-Reformat - 
-collapsible menu that has a selection of choices, 
-- file saving: allows the user to choose a destination folder, change the name of the folder etc
-- Collections: have three selectable "boxes" where Main Collection, subcollections and Decks are shown then have a collapsable list for subcollections and Decks where the aforementioned name is displayed i.e. Subcollections <  +  . the < is the dropdown folder and + is for adding more subcollections then if you have the subcollection: All Blue Cards starting with B   [edit]  is displayed where you can select edit allowing you to change the name, delete it i.e. edit it
+---
+
+# Collection System
+
+## Main Collection
+
+The Main Collection contains every card owned by the user.
+
+All cards entered into the application are stored here first before being organised into subcollections or decks.
+
+### Features
+
+- Add cards
+- Remove cards
+- Search cards
+- Sort cards
+- View collection statistics
+
+---
+
+## Subcollections
+
+Subcollections allow users to group cards based on custom criteria.
+
+Examples include:
+
+- All blue cards
+- Cards that reference Urza
+- Cards from a specific set
+- Trade binder cards
+- Favourite cards
+
+Users may create as many subcollections as they wish.
+
+### Subcollection Management
+
+Users should be able to:
+
+- Create subcollections
+- Rename subcollections
+- Delete subcollections
+- Add cards to subcollections
+- Remove cards from subcollections
+
+---
+
+## Decks
+
+Decks represent playable Magic: The Gathering decks built from cards available within the user's collection.
+
+The initial focus will be Commander decks.
+
+### Commander Deck Rules
+
+Commander is the primary deck format that this application will support. A Commander deck consists of one legendary creature (or other card with the ability to be a commander) and ninety-nine additional cards, resulting in a one hundred card deck.
+
+#### Commander Selection
+
+The first step when creating a deck is selecting a commander. The user will be presented with all cards in their collection that are eligible to be used as a commander.
+
+Once a commander has been selected, the application should store:
+
+- Commander name
+- Colour identity
+- Mana value
+- Card types
+- Deck name
+
+The commander will determine which cards are legal additions to the deck.
+
+#### Colour Identity Validation
+
+Every card added to the deck must fall within the commander's colour identity.
+
+For example:
+
+- A mono-blue commander may only contain colourless and blue cards.
+- A blue-black commander may contain blue, black, colourless, and multicolour cards containing only those colours.
+- A five-colour commander may contain cards of any colour.
+
+If a user attempts to add an illegal card, the application should:
+
+- Prevent the card from being added.
+- Display a warning message explaining why the card is illegal.
+- Highlight which colour(s) violate the commander's colour identity.
+
+
+#### Reserve Cards
+
+Users should be able to maintain a reserve list of cards that they may wish to swap into the deck in the future.
+
+Reserve cards should:
+
+- Be stored alongside the deck.
+- Not count toward the one hundred card limit.
+- Follow the commander's colour identity restrictions.
+- Be viewable separately from the main deck list.
+
+#### Tokens
+
+Many Commander decks create creature, artifact, treasure, clue, food, or other token permanents.
+
+The application should allow users to attach a token list to a deck so they can quickly identify which tokens are required when playing.
+
+Each token entry may contain:
+
+- Token name
+- Quantity
+- Power/Toughness (where applicable)
+- Colour
+- Token type
+
+### Deck Statistics
+
+The application should generate useful statistics to help users analyse and improve their decks.
+
+Potential statistics include:
+
+#### - Mana Curve
+
+Display the number of spells at each mana value to help users determine whether their deck has a balanced mana curve.
+
+#### - Card Type Distribution
+
+Display totals for:
+
+- Creatures
+- Instants
+- Sorceries
+- Enchantments
+- Artifacts
+- Planeswalkers
+- Battles
+- Lands
+
+#### - Colour Distribution
+
+- Display the number of cards of each colour within the deck.
+
+#### - Mana Production
+
+Track the amount of mana-producing cards by colour to help identify potential mana-fixing issues.
+
+#### - Deck Value
+
+Calculate the total monetary value of the deck based on stored card pricing information.
+
+### Deck Legality Checker
+
+Each deck should include an automated legality checker that verifies:
+
+- Exactly one commander is selected.
+- The deck contains one hundred total cards including the commander.
+- All non-basic cards follow singleton restrictions.
+- Every card falls within the commander's colour identity.
+- No banned cards are present.
+- The cards are legal for the Commander format.
+
+Any violations should be clearly displayed to the user together with recommendations for resolving the issue.
