@@ -3,8 +3,8 @@
 ## Table of Contents
 
 1. Project Goal
-2. Inspiration
-3. Project Overview
+2. Project Overview
+3. Inspiration
 4. Collection System
    - Main Collection
    - Subcollections
@@ -213,3 +213,11 @@ Each deck should include an automated legality checker that verifies:
 - The cards are legal for the Commander format.
 
 Any violations should be clearly displayed to the user together with recommendations for resolving the issue.
+
+# Data Storage
+
+# User Interface Design
+
+# Known Limitations
+
+# Future Improvements
